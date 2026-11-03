@@ -38,10 +38,12 @@ Requirements:
 
 Return ONLY the trip name, nothing else.`
 
+    // Groq retired llama-3.3-70b-versatile; gpt-oss-120b is its recommended replacement.
     const { text } = await generateText({
-      model: groq('llama-3.3-70b-versatile'),
+      model: groq('openai/gpt-oss-120b'),
       prompt,
       temperature: 0.8,
+      providerOptions: { groq: { reasoningEffort: 'low' } },
     })
 
     const name = text.trim().replace(/['"]/g, '')

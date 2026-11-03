@@ -21,9 +21,10 @@ export async function POST(req: Request) {
         apiKey: process.env.GOOGLE_GENERATIVE_AI_API_KEY,
     });
 
+    // Groq retired llama-3.3-70b-versatile; gpt-oss-120b is its recommended replacement.
     const model = process.env.GROQ_API_KEY
-        ? groq('llama-3.3-70b-versatile')
-        : google('gemini-2.0-flash-exp');
+        ? groq('openai/gpt-oss-120b')
+        : google('gemini-2.5-flash-lite');
 
     let systemPrompt = '';
 
@@ -96,6 +97,8 @@ export async function POST(req: Request) {
             system: systemPrompt,
             prompt: input,
             temperature: 0.1,
+            // Keep the reasoning model's thinking short so autocomplete stays fast.
+            providerOptions: { groq: { reasoningEffort: 'low' } },
         });
 
         return new Response(JSON.stringify({ suggestion: text }), {
