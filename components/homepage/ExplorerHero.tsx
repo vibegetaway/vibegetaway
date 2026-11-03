@@ -37,8 +37,6 @@ export default function ExplorerHero() {
                     }}
                     className="absolute bottom-0 left-0 w-[600px] h-[600px] bg-blue-500/10 rounded-full blur-3xl mix-blend-screen"
                 />
-                {/* Grid Pattern Overlay */}
-                <div className="absolute inset-0 bg-[url('/assets/homepage/grid.svg')] opacity-10" />
             </div>
 
             {/* Content Container */}
