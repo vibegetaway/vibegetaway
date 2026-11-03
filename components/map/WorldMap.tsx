@@ -8,6 +8,7 @@ import { COUNTRY_CENTROIDS } from '@/lib/countryCentroids'
 import { DestinationInfoPanel } from '@/components/panels/DestinationInfoPanel'
 import { DestinationOverlay } from '@/components/map/DestinationOverlay'
 import { MapZoomControls } from '@/components/map/MapZoomControls'
+import { MAP_TILE_URL, MAP_TILE_ATTRIBUTION, MAP_TILE_MAX_ZOOM } from '@/lib/mapTiles'
 
 // Fix for default marker icons in Next.js
 delete (L.Icon.Default.prototype as any)._getIconUrl
@@ -309,12 +310,10 @@ export default function WorldMap({
           className="w-full h-full"
           style={{ background: '#f8f9fa' }}
         >
-          {/* Using CartoDB Positron - a much cleaner, simpler basemap with minimal labels */}
           <TileLayer
-            attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a>'
-            url="https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png"
-            subdomains="abcd"
-            maxZoom={19}
+            attribution={MAP_TILE_ATTRIBUTION}
+            url={MAP_TILE_URL}
+            maxZoom={MAP_TILE_MAX_ZOOM}
           />
           <DestinationMarkers
             destinations={destinations}

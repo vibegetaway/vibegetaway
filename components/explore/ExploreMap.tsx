@@ -11,6 +11,7 @@ import { useExploreTyping } from '@/hooks/useExploreTyping'
 import Image from 'next/image'
 import { LocationOverviewDrawer } from './LocationOverviewDrawer'
 import { LocationDetailsDrawer } from './LocationDetailsDrawer'
+import { MAP_TILE_URL, MAP_TILE_ATTRIBUTION, MAP_TILE_MAX_ZOOM } from '@/lib/mapTiles'
 
 export interface Location {
   location: string      // City/area
@@ -969,10 +970,9 @@ export default function ExploreMap({ className, origin, originCoords, destinatio
         style={{ background: '#f8f9fa' }}
       >
         <TileLayer
-          attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a>'
-          url="https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png"
-          subdomains="abcd"
-          maxZoom={20}
+          attribution={MAP_TILE_ATTRIBUTION}
+          url={MAP_TILE_URL}
+          maxZoom={MAP_TILE_MAX_ZOOM}
         />
 
         {/* Origin/Home marker */}

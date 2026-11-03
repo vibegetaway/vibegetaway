@@ -7,6 +7,7 @@ import L from 'leaflet'
 import { MapPin } from 'lucide-react'
 import type { Destination } from '@/lib/generateDestinationInfo'
 import type { DayBreakdown } from '@/lib/itineraryHistory'
+import { MAP_TILE_URL, MAP_TILE_ATTRIBUTION, MAP_TILE_MAX_ZOOM } from '@/lib/mapTiles'
 
 // Fix default marker icon issues in Next.js/Leaflet
 // @ts-ignore
@@ -152,10 +153,9 @@ export default function TripMap({ locations, selectedDay, className }: TripMapPr
                 style={{ background: 'transparent' }}
             >
                 <TileLayer
-                    attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a>'
-                    url="https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png"
-                    subdomains="abcd"
-                    maxZoom={19}
+                    attribution={MAP_TILE_ATTRIBUTION}
+                    url={MAP_TILE_URL}
+                    maxZoom={MAP_TILE_MAX_ZOOM}
                 />
 
                 <MapController markers={markersToShow} />
